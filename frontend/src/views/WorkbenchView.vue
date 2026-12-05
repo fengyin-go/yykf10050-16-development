@@ -9,6 +9,9 @@
         <button class="btn primary" data-testid="open-create" type="button" @click="openCreate">
           登记{{ meta.entity }}
         </button>
+        <RouterLink v-if="meta.key === 'report'" class="btn primary issuance-link" data-testid="open-issuance-evidence" to="/issuance">
+          签发证据（离线核对）
+        </RouterLink>
         <button class="btn" data-testid="export" type="button" @click="exportRows">
           导出{{ meta.name }}清单
         </button>
@@ -192,3 +195,15 @@ async function reload() {
 
 onMounted(reload)
 </script>
+
+<style scoped>
+.page-actions a.btn {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+.issuance-link {
+  background: #175849;
+  border-color: #175849;
+}
+</style>

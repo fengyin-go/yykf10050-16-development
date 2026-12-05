@@ -1,0 +1,326 @@
+{
+  "base_url": "http://127.0.0.1:8000",
+  "issuance_id": "ISS-20261205-0001",
+  "result_id": "EV-HT2026S11001-0001",
+  "downloads": {
+    "A": "/workspace/verify-output/download-A.json",
+    "B": "/workspace/verify-output/download-B.json",
+    "sha256": "3b3923aae5086d987a3c99d180b209aaca90e78332c47323b3be8c5e33bc763f"
+  },
+  "total": 51,
+  "passed": 51,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "后端健康检查",
+      "ok": true,
+      "detail": "{\"ok\":true,\"app\":\"合同审查台\",\"modules\":20}"
+    },
+    {
+      "name": "场景基线含高风险一条（EVV-S11-HIGH-1）",
+      "ok": true,
+      "detail": "高风险"
+    },
+    {
+      "name": "场景基线含未知风险一条（EVV-S11-UNKNOWN-1）",
+      "ok": true,
+      "detail": "未知"
+    },
+    {
+      "name": "场景基线含缺原文一条（EVV-S11-MISS-1）",
+      "ok": true,
+      "detail": "缺原文"
+    },
+    {
+      "name": "场景基线含复核降级项（EVV-S11-DOWN-2 中风险）",
+      "ok": true,
+      "detail": "中风险"
+    },
+    {
+      "name": "中断后签发状态为 interrupted",
+      "ok": true,
+      "detail": "interrupted"
+    },
+    {
+      "name": "中断时仅打包完第一项",
+      "ok": true,
+      "detail": "['down']"
+    },
+    {
+      "name": "第一项是复核降级采用标识",
+      "ok": true,
+      "detail": "['ADOPT-S11-DOWN']"
+    },
+    {
+      "name": "未封存时领取证据返回 409",
+      "ok": true,
+      "detail": "HTTP 409"
+    },
+    {
+      "name": "续包后状态 sealed",
+      "ok": true,
+      "detail": "sealed"
+    },
+    {
+      "name": "续包检查点覆盖全部 5 个打包步骤",
+      "ok": true,
+      "detail": "['down', 'recomp', 'high', 'unknown', 'miss']"
+    },
+    {
+      "name": "封存后产生 4 个采用标识",
+      "ok": true,
+      "detail": "['ADOPT-S11-DOWN', 'ADOPT-S11-HIGH', 'ADOPT-S11-UNKNOWN', 'ADOPT-S11-MISS']"
+    },
+    {
+      "name": "中断请求得到 200 但只取得片段",
+      "ok": true,
+      "detail": "status=200, bytes=256"
+    },
+    {
+      "name": "两次完整下载均为 200",
+      "ok": true,
+      "detail": "200/200"
+    },
+    {
+      "name": "两个下载件逐字节一致",
+      "ok": true,
+      "detail": "shaA=3b3923aae5086d98 shaB=3b3923aae5086d98"
+    },
+    {
+      "name": "响应头结果标识与文件一致",
+      "ok": true,
+      "detail": "EV-HT2026S11001-0001 / EV-HT2026S11001-0001"
+    },
+    {
+      "name": "ETag 等于产物 SHA-256",
+      "ok": true,
+      "detail": "etag=3b3923aae5086d98"
+    },
+    {
+      "name": "If-None-Match 命中返回 304",
+      "ok": true,
+      "detail": "HTTP 304"
+    },
+    {
+      "name": "两个下载件引用的评估编号集合完全相同",
+      "ok": true,
+      "detail": "A=['RISK-S11-DOWN', 'RISK-S11-HIGH', 'RISK-S11-MISS', 'RISK-S11-RECOMP', 'RISK-S11-UNKNOWN'] | B=['RISK-S11-DOWN', 'RISK-S11-HIGH', 'RISK-S11-MISS', 'RISK-S11-RECOMP', 'RISK-S11-UNKNOWN']"
+    },
+    {
+      "name": "引用评估编号覆盖高/未知/缺原文/降级/重算五项",
+      "ok": true,
+      "detail": [
+        "RISK-S11-DOWN",
+        "RISK-S11-HIGH",
+        "RISK-S11-MISS",
+        "RISK-S11-RECOMP",
+        "RISK-S11-UNKNOWN"
+      ]
+    },
+    {
+      "name": "条目 ADOPT-S11-DOWN 要素齐全",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "条目 ADOPT-S11-HIGH 要素齐全",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "条目 ADOPT-S11-UNKNOWN 要素齐全",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "条目 ADOPT-S11-MISS 要素齐全",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "高风险条采用标识/原因/版本齐备且等级=高风险",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "未知条单独记录且等级=未知",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "缺原文条单独记录且位置标记不可核对",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "复核降级条文件等级=中风险（非高风险）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "verify 总体通过",
+      "ok": true,
+      "detail": "全部通过：文件所列等级、置信程度与确认意见均来自同一份有效依据，且每条采用均可回溯。"
+    },
+    {
+      "name": "哈希校验通过",
+      "ok": true,
+      "detail": "{'下载件全文哈希一致': True, '正文哈希一致': True}"
+    },
+    {
+      "name": "降级条等级/置信/意见同源 BASIS-S11-DOWN-R2",
+      "ok": true,
+      "detail": "{'采用标识': 'ADOPT-S11-DOWN', '依据标识': 'BASIS-S11-DOWN-R2', '等级/置信/意见同源': True}"
+    },
+    {
+      "name": "核对条目 ADOPT-S11-DOWN 一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "核对条目 ADOPT-S11-HIGH 一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "核对条目 ADOPT-S11-UNKNOWN 一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "核对条目 ADOPT-S11-MISS 一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "报告别名按 issuance_id 领取 200",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "报告别名产物与签发证据逐字节一致",
+      "ok": true,
+      "detail": "3b3923aae5086d98"
+    },
+    {
+      "name": "报告别名无参领取最近封存签发",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "重跑仅追加一个新版本且历史版本不被覆盖",
+      "ok": true,
+      "detail": "before=['EVV-S11-HIGH-1'] new=EVV-S11-HIGH-2"
+    },
+    {
+      "name": "新版本挂接在原最新版本之后",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "新版当前结论为中风险",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "旧版 v1 仍可定位且为高风险 0.94",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "新旧谱系双向链接（v1 高风险 → v2 中风险）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "旧下载件仍冻结 EVV-S11-HIGH-1 高风险结论",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "凭旧文件版本标识回到风险评估取到当时结论",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重跑后旧签发证据文件保持不变",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "迟到判断生成新版本 EVV-S11-RECOMP-2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "迟到判断使用独立补件来源 SRC-DOC-SUPP-S11-01",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "新增判断后旧签发文件字节与评估引用集合不变",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "迟到判断可经风险评估版本链单独取回",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "凭文件上的结果标识可领取同一证据",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "item_table": [
+    {
+      "采用标识": "ADOPT-S11-DOWN",
+      "类别": "复核降级",
+      "评估编号": "RISK-S11-DOWN",
+      "评估版本": "v2（复核确认版）(EVV-S11-DOWN-2)",
+      "等级": "中风险",
+      "置信": 0.86,
+      "意见": "经核对第九条第3款原文并结合第9.4款“违约金累计不超过合同总额10%”的封顶约定，…",
+      "原文位置": "DOC-HT-S11-01 第九条 P11 段3",
+      "依据": "BASIS-S11-DOWN-R2",
+      "原因": "该评估 v2 已经人工复核 REVI-S11-DOWN 确认（复核状态=已确认）；文件所列等级（中风险）、置信程度（0.…"
+    },
+    {
+      "采用标识": "ADOPT-S11-HIGH",
+      "类别": "高风险",
+      "评估编号": "RISK-S11-HIGH",
+      "评估版本": "v1(EVV-S11-HIGH-1)",
+      "等级": "高风险",
+      "置信": 0.94,
+      "意见": "—",
+      "原文位置": "DOC-HT-S11-01 第十二条 P13 段1",
+      "依据": "BASIS-S11-HIGH-V1",
+      "原因": "RISK-S11-HIGH@v1 是当前定稿的模型评估版本，无已确认复核覆盖；第十二条12.1原文可按页码与字符区间离线…"
+    },
+    {
+      "采用标识": "ADOPT-S11-UNKNOWN",
+      "类别": "未知风险",
+      "评估编号": "RISK-S11-UNKNOWN",
+      "评估版本": "v1(EVV-S11-UNKNOWN-1)",
+      "等级": "未知",
+      "置信": 0.31,
+      "意见": "—",
+      "原文位置": "DOC-HT-S11-01 第十四条 P16 段3",
+      "依据": "BASIS-S11-UNKNOWN-V1",
+      "原因": "RISK-S11-UNKNOWN@v1 的有效结论就是“未知”（置信0.31低于采纳阈值），第十四条14.3原文位置完整…"
+    },
+    {
+      "采用标识": "ADOPT-S11-MISS",
+      "类别": "缺原文",
+      "评估编号": "RISK-S11-MISS",
+      "评估版本": "v1(EVV-S11-MISS-1)",
+      "等级": "缺原文",
+      "置信": null,
+      "意见": "—",
+      "原文位置": "DOC-HT-S11-01 第十六条 P18 段1（缺页不可核对）",
+      "依据": "BASIS-S11-MISS-ORIG",
+      "原因": "第十六条归档扫描缺第18页（GAP-S11-ORIG），RISK-S11-MISS 没有可核对原文与定级依据；本轮采用“…"
+    }
+  ]
+}
